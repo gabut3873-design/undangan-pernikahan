@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Undangan Pernikahan Digital</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    body{margin:0;font-family:'Poppins',sans-serif;background:#f8f6f2;color:#333}
+    .cover{height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),url('https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac') center/cover no-repeat;color:#fff;padding:20px}
+    .cover h1{font-family:'Playfair Display',serif;font-size:44px;margin:10px 0}
+    .btn{padding:14px 32px;border-radius:30px;background:#c2a16d;color:#fff;text-decoration:none;font-weight:500}
+    section{padding:60px 20px;max-width:900px;margin:auto}
+    h2{text-align:center;font-family:'Playfair Display',serif;margin-bottom:30px}
+    .card{background:#fff;border-radius:16px;padding:30px;margin-bottom:30px;box-shadow:0 10px 25px rgba(0,0,0,.08)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:30px;text-align:center}
+    iframe{width:100%;height:300px;border:0;border-radius:12px}
+    footer{background:#333;color:#fff;text-align:center;padding:30px}
+    .music{position:fixed;bottom:20px;right:20px;background:#c2a16d;color:#fff;border-radius:50%;width:50px;height:50px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+  </style>
+</head>
+<body>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_9e2b1e6c94.mp3" type="audio/mpeg">
+</audio>
+<div class="music" onclick="toggleMusic()">♫</div>
+
+<!-- COVER -->
+<div class="cover">
+  <div>
+    <p id="guest"></p>
+    <p>Undangan Pernikahan</p>
+    <h1>Ahmad & Aisyah</h1>
+    <p>Sabtu, 12 Desember 2026</p>
+    <a href="#mempelai" class="btn" onclick="playMusic()">Buka Undangan</a>
+  </div>
+</div>
+
+<section id="mempelai">
+  <h2>Mempelai</h2>
+  <div class="grid">
+    <div class="card"><h3>Ahmad</h3><p>Putra dari<br>Bapak A & Ibu B</p></div>
+    <div class="card"><h3>Aisyah</h3><p>Putri dari<br>Bapak C & Ibu D</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Waktu & Tempat</h2>
+  <div class="card"><h3>Akad Nikah</h3><p>08.00 WIB<br>Masjid Agung Kota</p></div>
+  <div class="card"><h3>Resepsi</h3><p>11.00 - 14.00 WIB<br>Gedung Serbaguna</p></div>
+</section>
+
+<section>
+  <h2>Lokasi</h2>
+  <div class="card"><iframe src="https://www.google.com/maps?q=masjid+agung&output=embed"></iframe></div>
+</section>
+
+<section>
+  <h2>RSVP</h2>
+  <div class="card">
+    <form onsubmit="sendRSVP(event)">
+      <input type="text" id="nama" placeholder="Nama" required style="width:100%;padding:12px;margin-bottom:10px">
+      <select id="kehadiran" style="width:100%;padding:12px;margin-bottom:10px">
+        <option>Hadir</option><option>Tidak Hadir</option>
+      </select>
+      <button class="btn" type="submit">Kirim</button>
+    </form>
+    <p id="rsvpMsg"></p>
+  </div>
+</section>
+
+<section>
+  <h2>Amplop Digital</h2>
+  <div class="card" style="text-align:center">
+    <p>BCA 123456789 a.n Ahmad</p>
+    <p>BRI 987654321 a.n Aisyah</p>
+  </div>
+</section>
+
+<footer>
+  <p>Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.</p>
+  <p>Wassalamu’alaikum Wr. Wb.</p>
+</footer>
+
+<script>
+  const urlParams = new URLSearchParams(window.location.search);
+  const guestName = urlParams.get('to');
+  if(guestName){document.getElementById('guest').innerText = 'Kepada Yth: ' + guestName}
+
+  const music = document.getElementById('music');
+  function playMusic(){music.play();}
+  function toggleMusic(){music.paused ? music.play() : music.pause();}
+
+  function sendRSVP(e){
+    e.preventDefault();
+    document.getElementById('rsvpMsg').innerText = 'Terima kasih atas konfirmasinya';
+  }
+</script>
+
+</body>
+</html>
